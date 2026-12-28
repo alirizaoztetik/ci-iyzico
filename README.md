@@ -1,65 +1,49 @@
-<h1>CodeIgniter - İyziCo (İyziPay) Ödeme APİ Kullanım Örneği.</h1>
+# CodeIgniter 4 - iyzico Ödeme API Kullanım Örneği
 
-  <p>
-      Bu örnek sadece basit bir zemin üzerine hazırlanmış olup, paylaşıma sunulmuştur.
-      Gerekli örneği inceleyerek kendi sistemleriniz üzerinde derleme, tetikleme yaparak kullanma fırsatını
-      yakalayabilirsiniz.
-  </p>
+Bu örnek basit bir zemin üzerine hazırlanmış olup paylaşıma sunulmuştur. Örneği inceleyerek kendi sistemlerinize uyarlayabilirsiniz.
 
-  <h3>Gerekli Bilgilendirmeler</h3>
-  <div style="padding:0px 10px;">
-      <h4>İncelemeniz ve güncellemeniz gereken dosyalar</h4>
-      <ul>
-          <li>
-              <b>iyzipay > .htaccess</b> -
-              Basit url rewite kodları mevcut
-          </li>
-          <li>
-              <b>application > config > autoload.php</b> -
-              Burada yapılan tek işlem izyipay klasörünün libraries olarak load yapılması.
-          </li>
-          <li>
-              <b>application > config > database.php</b> -
-              Örnek veritabanını kurup, buraları editlemelisiniz.
-          </li>
-          <li>
-              <b>application > libraries > iyzipay</b> -
-              Bu örnekte iyzipay (co) dosyalarımı libraries klasöründe tutmayı seçtim.
-              Duruma göre değiştirme şansınız mevcuttur, en basit ve en temiz hali olan bir örnektir.
-          </li>
-          <li>
-              <b>application > controllers > Products.php</b> -
-              Gerekli iyzipay tetiklenmesi ve ürün alımının örnek kodlarını içeren kontroller dosyası.
-          </li>
-          <li>
-              <b>application > controllers > Dashboard.php</b> -
-              Varsayılan yüklenen ilk kontroller
-          </li>
-          <li>
-              <b>application > views > product.php</b> -
-              Ürünlerin listelendiği örnek ana sayfa
-          </li>
-          <li>
-              <b>application > views > basket.php</b> -
-              Ürün detayı veya sepet gibi görebilirsiniz. Ödeme işleminin tetiklendiği sayfa.
-          </li>
-          <li>
-              <b>NOT !</b> -
-              HTML içerisindeki yönlenen linkleri lütfen kendinize göre derleyip, düzenleyin.
-          </li>
-      </ul>
-  </div>
-  <div style="padding:0px 10px;">
-      <h4>İyziPay (Co) Bilgileri</h4>
-      <ul>
-          <li>
-              Api dökümasyon sayfası - https://dev.iyzipay.com/tr
-          </li>
-          <li>
-              Test bilgilerinizi oluşturmanız gereken sayfa - https://sandbox-merchant.iyzipay.com/
-          </li>
-          <li>
-              Test ödemeler için kullanmanız gereken test kartları sayfası- https://dev.iyzipay.com/tr/test-kartlari
-          </li>
-      </ul>
-  </div>
+**Gereksinimler:** PHP 8.2+, MySQL/MariaDB, Composer
+
+## Kurulum
+
+```bash
+composer install
+cp env .env
+```
+
+1. `iyzico` adında boş bir veritabanı oluşturun ve bağlantı bilgilerini `.env` dosyasına yazın.
+2. [iyzico test hesabınızdaki](https://sandbox-merchant.iyzipay.com/) API anahtarlarını `iyzico.apiKey` ve `iyzico.secretKey` değerlerine girin.
+3. Tabloyu ve örnek ürünü oluşturup uygulamayı başlatın:
+
+```bash
+php spark migrate
+php spark db:seed ProductSeeder
+php spark serve
+```
+
+Uygulama http://localhost:8080 adresinde açılır.
+
+## İncelemeniz gereken dosyalar
+
+| Dosya | Açıklama |
+|---|---|
+| `app/Libraries/IyzicoPayment.php` | Ödeme formunu başlatır, ödeme sonucunu doğrular |
+| `app/Controllers/Products.php` | Ürün listesi, ödeme formu ve ödeme dönüşü |
+| `app/Config/Iyzico.php` | API ayarları |
+| `app/Config/Routes.php` | Adres tanımları |
+| `app/Database` | Örnek ürün tablosu ve verisi |
+
+Müşteri bilgileri örnek amaçlı sabit yazılmıştır; `IyzicoPayment::buildRequest()` içinde kendi verilerinizle değiştirin.
+
+Ödeme dönüşünde iyzico'nun imzası, ürün kodu ve tutar kontrol edilir. Siparişi yalnızca bu kontrol başarılıysa onaylayın.
+
+## iyzico bilgileri
+
+- API dokümanı: https://docs.iyzico.com/
+- Test hesabı: https://sandbox-merchant.iyzipay.com/
+
+## Test
+
+```bash
+composer test
+```

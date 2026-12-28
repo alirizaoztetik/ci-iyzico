@@ -1,0 +1,17 @@
+# Bu dosyayı .env adıyla kopyalayıp kendi bilgilerinizi girin.
+
+CI_ENVIRONMENT = development
+
+app.baseURL = 'http://localhost:8080/'
+
+database.default.hostname = localhost
+database.default.database = iyzico
+database.default.username = root
+database.default.password =
+database.default.port = 3306
+
+# Test anahtarları: https://sandbox-merchant.iyzipay.com/
+iyzico.apiKey =
+iyzico.secretKey =
+# Canlı ortam: https://api.iyzipay.com
+iyzico.baseURL = 'https://sandbox-api.iyzipay.com'
